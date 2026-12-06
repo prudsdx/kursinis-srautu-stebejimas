@@ -1,0 +1,21 @@
+# Rankinis žymėjimas video2_1080p.mp4 (Lisabona). Spūsties nėra – tikimasi 0 įspėjimų.
+
+# R2: linijos kirtimai (patikrink, kuri kryptis sistemoje „in“, kuri „out“)
+line_in: 1
+line_out: 35
+
+# R3: žmonių skaičius zonose (iš tools/export_frames.py kadrų)
+zone_counts:
+  - {t: 5,  zone: A, count: 1}
+  - {t: 20, zone: A, count: 1}
+  - {t: 35, zone: A, count: 0}
+  - {t: 50, zone: A, count: 0}
+  - {t: 65, zone: A, count: 0}
+  - {t: 5,  zone: B, count: 9}
+  - {t: 20, zone: B, count: 9}
+  - {t: 35, zone: B, count: 8}
+  - {t: 50, zone: B, count: 0}
+  - {t: 65, zone: B, count: 0}
+
+# R5: spūsčių nebuvo
+congestion: []

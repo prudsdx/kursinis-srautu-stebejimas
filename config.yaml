@@ -1,0 +1,35 @@
+# Prototipo nustatymai (FR6, R6). Keisk čia, kodo keisti nereikia.
+
+video: videos/video1.mp4   # vaizdo failas arba 0 (nešiojamo kompiuterio kamera)
+model: yolo26n.pt          # yolo26n.pt arba yolov8n.pt (FR8)
+device: 0                  # 0 = NVIDIA GPU, cpu = tik procesorius
+imgsz: 1920                # 640 per maža vertikaliam 1080x1920 vaizdui
+half: true                 # FP16 su GPU – greičiau, tikslumas nesikeičia
+conf: 0.25
+tracker: bytetrack.yaml
+show: true                 # rodyti langą operatoriui
+output_dir: results
+
+# Linija ant salelės tarp perėjos dalių (FR2)
+line:
+  start: [166, 913]
+  end: [1033, 892]
+  min_crossing_frames: 5
+
+# Zonos užimtumui ir įspėjimams (FR3, FR5)
+zones:
+  - name: A                # laukimo vieta prie parduotuvių
+    polygon: [[280, 572], [265, 730], [905, 738], [830, 555]]
+    threshold: 10
+  - name: B                # apatinis šaligatvis
+    polygon: [[62, 1188], [6, 1626], [1052, 1645], [1048, 1218]]
+    threshold: 10
+
+alert:
+  min_duration_s: 1.0      # tiek sekundžių virš slenksčio, kol įspėjama
+  repeat_every_s: 5.0      # kas kiek sekundžių kartoti įspėjimą
+  max_speed: 0.15   
+
+heatmap:
+  opacity: 0.3
+  radius: 25

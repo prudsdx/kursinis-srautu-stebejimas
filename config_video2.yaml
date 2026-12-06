@@ -1,0 +1,36 @@
+# video2 (Lisabona) – nepriklausomas patikrinimas: spūsties nėra, tikimasi 0 įspėjimų.
+# Nustatymai tokie patys kaip video1 galutinėje konfigūracijoje.
+
+video: videos/video2_1080p.mp4
+model: yolo26n.pt
+device: 0
+imgsz: 1920
+half: true
+conf: 0.25
+tracker: bytetrack.yaml
+show: true
+output_dir: results
+
+# Linija palei šaligatvio kraštą prie perėjos
+line:
+  start: [975, 599]
+  end: [1183, 896]
+  min_crossing_frames: 5
+
+zones:
+  - name: A
+    polygon: [[1668, 496], [1868, 811], [1916, 472]]
+    threshold: 10
+  - name: B
+    polygon: [[291, 132], [448, 407], [780, 359], [661, 106]]
+    threshold: 10
+
+alert:
+  min_duration_s: 1.0
+  repeat_every_s: 5.0
+  max_speed: 0.15
+  smoothing_s: 1.0
+
+heatmap:
+  opacity: 0.3
+  radius: 25

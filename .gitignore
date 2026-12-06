@@ -1,0 +1,10 @@
+videos/
+*.mp4
+results/
+ground_truth/frames/
+*.pt
+ekrano_kopijos/
+__pycache__/
+*.pyc
+venv/
+.venv/

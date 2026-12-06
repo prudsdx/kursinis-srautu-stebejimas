@@ -1,0 +1,24 @@
+# Rankinis žymėjimas video1.mp4 (žiūrėta VLC, 0,5× greičiu)
+
+# R2: linijos kirtimai (in = aukštyn link parduotuvių, out = žemyn)
+line_in: 34
+line_out: 50
+
+# R3: kiek žmonių zonoje suskaičiavai pats (sustabdęs vaizdą)
+zone_counts:
+  - {t: 1,  zone: A, count: 30}
+  - {t: 10, zone: A, count: 22}
+  - {t: 20, zone: A, count: 20}
+  - {t: 35, zone: A, count: 11}
+  - {t: 50, zone: A, count: 11}
+  - {t: 1,  zone: B, count: 13}
+  - {t: 10, zone: B, count: 3}
+  - {t: 20, zone: B, count: 5}
+  - {t: 35, zone: B, count: 4}
+  - {t: 50, zone: B, count: 2}
+
+# R5: kada, tavo akimis, zonoje buvo spūstis (sekundėmis)
+congestion:
+  - {zone: A, start: 0, end: 5}
+  - {zone: A, start: 40, end: 58}
+  - {zone: B, start: 0, end: 5}

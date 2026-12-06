@@ -1,0 +1,12 @@
+# ByteTrack nustatymai šiam prototipui (pakeisti Ultralytics numatytieji).
+# Svarbu: detektoriaus conf config.yaml turi būti 0.1, kad ByteTrack gautų ir
+# mažo pasitikėjimo rėmelius – būtent jais jis „pagauna“ užstotus žmones
+# (pagrindinė ByteTrack idėja, Zhang ir kt., 2022).
+
+tracker_type: bytetrack
+track_high_thresh: 0.25   # pirmo etapo susiejimas – patikimi rėmeliai
+track_low_thresh: 0.1     # antro etapo susiejimas – užstoti, neryškūs žmonės
+new_track_thresh: 0.3     # naujas ID tik pakankamai patikimam rėmeliui (mažiau netikrų ID)
+track_buffer: 60          # kiek kadrų „atsiminti“ dingusį žmogų (60 kadrų ≈ 2 s), mažiau naujų ID po užstojimo
+match_thresh: 0.8
+fuse_score: True
