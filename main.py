@@ -40,6 +40,7 @@ def parse_args():
     p.add_argument("--tracker", help="sekiklio yaml, pvz. bytetrack.yaml (perrašo config)")
     p.add_argument("--imgsz", type=int, help="įvesties dydis (perrašo config)")
     p.add_argument("--min-cross", type=int, help="linijos min_crossing_frames (perrašo config)")
+    p.add_argument("--delay", type=int, default=1, help="lango pauzė tarp kadrų ms (pvz., 100 = sulėtinta peržiūra)")
     p.add_argument("--no-show", action="store_true", help="nerodyti lango (tikslesnis FPS)")
     p.add_argument("--max-seconds", type=float, help="apdoroti tik tiek vaizdo sekundžių")
     return p.parse_args()
@@ -150,7 +151,7 @@ def main():
     exceeded_wall = {}  # zona -> sieninis laikas, kai slenkstis viršytas (R11)
     first_frame = None
     t_start = time.perf_counter()
-    window = "Srauto stebejimas (q - iseiti)"
+    window = "Srauto stebejimas (tarpas - pauze, q - iseiti)"
     if cfg["show"]:
         w0 = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280
         h0 = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720
@@ -269,7 +270,11 @@ def main():
                     cv2.rectangle(annotated, (5, y - 40), (25 + 21 * len(text), y + 15), (0, 0, 200), -1)
                     cv2.putText(annotated, text, (10, y), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 3)
                 cv2.imshow(window, annotated)
-                if cv2.waitKey(1) & 0xFF == ord("q"):
+                key = cv2.waitKey(max(1, args.delay)) & 0xFF
+                if key == ord(" "):  # tarpas – pauzė, dar kartą tarpas – tęsti
+                    while (cv2.waitKey(50) & 0xFF) not in (ord(" "), ord("q")):
+                        pass
+                if key == ord("q"):
                     break
 
             # Kartą per vaizdo sekundę – įrašas į zones.csv (FR7, R12)
